@@ -1281,3 +1281,24 @@ storage (Exynos 8895 UFS) and then the iOS root image.
   (`GREATLTE`, `DEVELOPMENT`, macOS 13.5). At the latest check, its job is
   still `queued` with no steps; therefore there is no current-head patch log or
   kernel result yet. No phone or USB action was taken.
+- **GreatLTE boot-helper root-argument fix:** traced the two-argument calls in
+  `docs/greatlte-bringup.md` to the helper's default command line. The default
+  omitted `rd=ufsroot0 ufsroot=USERDATA`, although the XNU root hook only
+  selects GreatLTE UFS for `rd=ufsroot0` and the UFS driver defaults the
+  partition name to `USERDATA`. The 2026-11-02 boot record identifies this
+  omission in a default-packed image and an `Apple_HFS` wait. The helper
+  default now includes both selectors, preserves an explicitly supplied
+  command line, and leaves `ufsrw=1` off by default. Two integration-style
+  tests exercise the actual `mkpayload.py --cmdline` argument; both pass.
+- On the pinned public XNU 8796.141.3 tree with the workflow-pinned
+  `darwin-xnu-build` commit, the Linux patch-only reproduction applied 164 of
+  168 patch files; the four skips were unrelated upstream/context patches,
+  and all 19 GreatLTE patches applied. The CI patch-log verifier accepted that
+  actual log. This is patch-application validation, not an XNU compile; this
+  host has no Xcode `xcodebuild`.
+- CI run `51940836301` targets the prior source head `161c579` and is queued
+  with no steps. Dispatch a fresh run after committing the helper fix. The
+  Kingston USB was identified read-only as DataTraveler 3.0 / label `KINGSTON`,
+  serial `E0D55EA5741B1771393F0734`; it has 56 GiB free and the planned new
+  validation folder was absent at the last check. No USB files have been
+  written.

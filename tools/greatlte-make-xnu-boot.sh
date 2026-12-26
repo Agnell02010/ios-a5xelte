@@ -11,7 +11,9 @@ set -euo pipefail
 [[ $# -ge 2 && $# -le 3 ]] || { sed -n '2,8p' "$0"; exit 2; }
 kernel=$(realpath "$1")
 out=$2
-cmdline=${3:-'debug=0xc serial=3 cpus=1 keepsyms=1 -enable_kprintf_spam -noprogress'}
+# Root on the Note 8's existing USERDATA HFSX volume. UFS writes remain off
+# unless the caller explicitly supplies ufsrw=1 in a custom command line.
+cmdline=${3:-'debug=0xc serial=3 cpus=1 keepsyms=1 -enable_kprintf_spam -noprogress rd=ufsroot0 ufsroot=USERDATA'}
 cd "$(dirname "$0")/.."
 [[ -f backup/greatlte/BOOT.img ]] || { echo "missing stock BOOT backup" >&2; exit 1; }
 [[ -f shim/greatlte/out/xnu_boot.Image ]] || { echo "missing loader; run shim/greatlte/build.sh" >&2; exit 1; }
