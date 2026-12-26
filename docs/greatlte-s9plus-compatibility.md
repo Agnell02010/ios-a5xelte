@@ -44,6 +44,15 @@ job fail if any `*-greatlte-*.patch` lacks an apply record or is explicitly
 skipped. It validates build provenance; it does not claim to fix touch or
 replace a phone test.
 
+The S9+ pinned XNU commit also makes its `starlte_sd` and `herolte_ufs` drivers
+answer `DKIOCISSOLIDSTATE` with true. GreatLTE's Note 8 UFS has already read
+the on-device GPT, but its shared UFS ioctl handler did not answer that query.
+Patch `0236-greatlte-ufs-ssd-capability.patch` adds the same media-property
+response for GreatLTE's flash device. This is metadata only; it does not
+change UFS commands, writability or partition contents. It allows XNU's
+storage policy to recognize flash media instead of falling back to rotating
+disk behavior.
+
 ## Sources and next stop condition
 
 - S9+ [README](https://github.com/danstronics/ios27-s9plus-exynos/blob/73d94afac6dea464832684e8f014d9f9726a8b61/README.md), [NOTICE](https://github.com/danstronics/ios27-s9plus-exynos/blob/73d94afac6dea464832684e8f014d9f9726a8b61/NOTICE), [INSTALL](https://github.com/danstronics/ios27-s9plus-exynos/blob/73d94afac6dea464832684e8f014d9f9726a8b61/INSTALL.md), [TESTING](https://github.com/danstronics/ios27-s9plus-exynos/blob/73d94afac6dea464832684e8f014d9f9726a8b61/TESTING.md), and [proprietary-file policy](https://github.com/danstronics/ios27-s9plus-exynos/blob/73d94afac6dea464832684e8f014d9f9726a8b61/docs/PROPRIETARY-FILES.md).
@@ -52,6 +61,9 @@ replace a phone test.
   `shim/greatlte/xnu_boot.c`, and patches `0219`–`0235`.
 - The Scion S9+ guide explicitly distinguishes `star2lte` from `greatlte`:
   [INSTALL-S9PLUS.md](https://github.com/Scion-Project/scion-kernel/blob/main/docs/ios27/INSTALL-S9PLUS.md).
+- The upstream behavior comes from
+  [Scion XNU commit `1d68d4d`](https://github.com/Scion-Project/xnu/commit/1d68d4d47249369fdaaae949750a8960d7f9471d),
+  which is the S9+ repository's pinned XNU revision.
 
 **Stop condition:** do not port S9+ board code into GreatLTE on this evidence.
 Continue the existing GreatLTE track until a current-head build applies every

@@ -1262,3 +1262,11 @@ storage (Exynos 8895 UFS) and then the iOS root image.
 - Run `41856008466` for older commit `50f8e0a` ended with its build job
   cancelled. It does not validate current HEAD `a19def7`. No kernel image was
   built or written to a device in this review; no USB storage was accessed.
+- The exact XNU commit pinned by the S9+ project adds `DKIOCISSOLIDSTATE`
+  responses to its `starlte_sd` and `herolte_ufs` flash drivers. GreatLTE's
+  verified Note 8 UFS driver has the same disk ioctl framework but lacked
+  this media-property case. Patch `0236-greatlte-ufs-ssd-capability.patch`
+  now reports its UFS media as solid-state (`1`); it does not enable writes
+  or touch the partition table. Patch application and source assertions pass
+  on the locally reconstructed GreatLTE UFS source; the XNU build and phone
+  result are pending.
