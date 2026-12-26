@@ -1239,3 +1239,26 @@ storage (Exynos 8895 UFS) and then the iOS root image.
   output not being visible. It does not establish whether an IOHID userland
   client is open. Do not write/flash anything; the `clients=%u` diagnostic
   kernel was not installed.
+
+## 2026-12-26 — S9+ iOS 27 compatibility review
+
+- Reviewed `danstronics/ios27-s9plus-exynos` main at
+  `73d94afac6dea464832684e8f014d9f9726a8b61`. Its README reports iOS 27.2.1
+  on one SM-G965F / `star2lte` / Exynos 9810, based on Scion kernel commit
+  `5a71d08647b47ae160189fb4e99faa44806682f5` and XNU commit
+  `1d68d4d47249369fdaaae949750a8960d7f9471d` (XNU 12377). `TESTING.md`
+  reports a kernel/UI test but says a full clean install and real-phone
+  `flash.sh` write were not tested.
+- GreatLTE remains the separately verified iOS 16/XNU 8796.141.3 path on
+  Exynos 8895, with a direct S-Boot loader, iPhone X ADT inputs and read-only
+  UFS GPT access. Its HFSX root and iOS userland are not yet demonstrated.
+  S9+ UEFI/loader, device-tree, GPU, Y661-touch and firmware changes are not
+  safe drop-ins; the full matrix and exact sources are in
+  `docs/greatlte-s9plus-compatibility.md`.
+- Reviewing CI run `41514591865`'s log confirmed that a successful kernel
+  build had skipped GreatLTE patches 0231, 0232 and 0234. Added a GreatLTE
+  workflow gate that rejects skipped or unrecorded board patches. The gate
+  has not yet run on CI; its local fixture check is recorded with this change.
+- Run `41856008466` for older commit `50f8e0a` ended with its build job
+  cancelled. It does not validate current HEAD `a19def7`. No kernel image was
+  built or written to a device in this review; no USB storage was accessed.

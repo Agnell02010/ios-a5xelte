@@ -95,6 +95,10 @@ jobs:
           set -o pipefail
           bash build.sh 2>&1 | tee ../build.log
 
+      - name: Verify GreatLTE patches applied
+        if: env.MACHINE_CONFIG == 'GREATLTE'
+        run: python3 tools/verify-greatlte-patch-log.py
+
       # Logs need a GitHub sign-in to read; check-run annotations are public.
       # Publish the first errors and the log tail so failures can be read
       # through the API (repos/.../check-runs/<job>/annotations).
