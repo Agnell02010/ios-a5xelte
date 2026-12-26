@@ -5,9 +5,10 @@ previously been observed on the Note 8.** The Exynos 8895 driver read the GPT
 and enumerated all 23 partitions; a later trial mounted the HFSX USERDATA root,
 started iOS services, and showed the SpringBoard lock screen. These historical
 photos do not prove a reproducible current-head build or a usable port:
-documented swipes did not unlock, later diagnostics did not confirm XNU touch
-events, and stable interactive UI, hardware keys, and GPU acceleration remain
-unverified.
+documented swipes did not unlock. One 2026-11-02 photo showed parsed Y661
+touch-down and SweetHID forwarding, but the tapped SpringBoard panel did not
+respond; a later report saw no touch diagnostics. Stable interactive UI,
+hardware keys, and GPU acceleration remain unverified.
 The closest hardware reference is the public Galaxy S8 Exynos 8895 port; the
 Galaxy S7 `herolte` branch remains a useful XNU/iOS reference.
 
@@ -168,7 +169,7 @@ confirm the target device before using the existing BOOT flash helper.
 ### Phase 4 — display, touch, keys
 
 - iPhone X canvas 1125x2436 scaled/presented on 1440x2960.
-- `sec_ts` touch and GPIO keys.
+- Y661 touch on USI09 and GPIO keys.
 - Success criterion: Hello screen with working touch and buttons.
 
 ### Phase 5 — userland
