@@ -1,10 +1,14 @@
 # greatlte (SM-N950F/FD, Exynos 8895): XNU / iOS 16 bring-up plan
 
-Status: **Phases 1–2 complete; Phase 3 UFS transport verified through
-read-only GPT enumeration.** XNU starts on the phone and its Exynos 8895 UFS
-driver has read the GPT and enumerated all 23 partitions. Mounting an HFSX
-root, the iOS userland, touch, and hardware keys remain to be brought up. The
-closest hardware reference is the public Galaxy S8 Exynos 8895 port; the
+Status: **XNU, UFS root mount, and an iOS 16 SpringBoard lock screen have
+previously been observed on the Note 8.** The Exynos 8895 driver read the GPT
+and enumerated all 23 partitions; a later trial mounted the HFSX USERDATA root,
+started iOS services, and showed the SpringBoard lock screen. These historical
+photos do not prove a reproducible current-head build or a usable port:
+documented swipes did not unlock, later diagnostics did not confirm XNU touch
+events, and stable interactive UI, hardware keys, and GPU acceleration remain
+unverified.
+The closest hardware reference is the public Galaxy S8 Exynos 8895 port; the
 Galaxy S7 `herolte` branch remains a useful XNU/iOS reference.
 
 ## Scope and non-goals
@@ -137,8 +141,13 @@ a hard hang is recovered with Vol- + Power ~7 s, then Vol+ + Bixby + Power.
   at `0x11120000` (UNIPRO `0x11110000`, protector `0x11130000`), add the
   `greatlte-ufs` ADT node, and read-only enumerate the on-device GPT. The
   S-Boot initialized link is reused and the W-LUN is awakened before LUN 0.
-- Then HFSX ramdisk root, then USERDATA read/write.
-- Success criterion: `hfs: mounted ... on device`, launchd starts.
+- **Also device observed 2026-11-01:** USERDATA was used for an HFSX iOS root;
+  XNU mounted `IOSROOT` as `ufsroot0`, launchd started services, and subsequent
+  photos showed the SpringBoard lock screen. This is a boot/UI milestone, not
+  evidence of stable or fully interactive iOS.
+- The remaining storage/userland work is to reproduce that milestone from a
+  current, patch-verified build and validate system behavior without confusing
+  historical root success with current-head validation.
 
 The UFS PHY/link initialization is implemented in patch `0225`. Build a
 read-only diagnostic image from its kernel artifact with `ufsprobe=1` (do not
@@ -198,7 +207,9 @@ at TIMA; do not grow it upward.
 
 1. Touch controller protocol/firmware differences from herolte.
 2. S2MPS17 rail mapping for touch and display.
-3. Complete HFSX root-device initialization and mount on the Note 8.
+3. Reproduce the historical HFSX USERDATA mount and SpringBoard lock-screen
+   boot from a current-head, patch-verified build; then establish stable
+   interactive UI behavior.
 4. Panel scaling/letterboxing for the 18.5:9 display; S8 touch code must be
    adapted and physically checked for Note 8 dimensions and rail mapping.
 5. Build the iOS root from the supplied iOS 16.7.16 IPSW; its D22AP

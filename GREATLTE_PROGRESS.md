@@ -1270,3 +1270,13 @@ storage (Exynos 8895 UFS) and then the iOS root image.
   or touch the partition table. Patch application and source assertions pass
   on the locally reconstructed GreatLTE UFS source; the XNU build and phone
   result are pending.
+- **Correction to the compatibility summary:** this progress record already
+  documents the 2026-11-01 USERDATA HFSX mount, launchd service startup, and
+  photos showing the SpringBoard lock screen. Those milestones were
+  understated earlier. They do not prove a current-head build, successful
+  swipe/touch, Hello/setup completion, or stable interactive use.
+- Published feature branch `agnell02010-note-8-port` and dispatched XNU CI run
+  `51938043827` on commit `741d49250352f4ca1a77fd1fefc074cfad1270be`
+  (`GREATLTE`, `DEVELOPMENT`, macOS 13.5). At the latest check, its job is
+  still `queued` with no steps; therefore there is no current-head patch log or
+  kernel result yet. No phone or USB action was taken.
