@@ -1249,12 +1249,13 @@ storage (Exynos 8895 UFS) and then the iOS root image.
   `1d68d4d47249369fdaaae949750a8960d7f9471d` (XNU 12377). `TESTING.md`
   reports a kernel/UI test but says a full clean install and real-phone
   `flash.sh` write were not tested.
-- GreatLTE remains the separately verified iOS 16/XNU 8796.141.3 path on
-  Exynos 8895, with a direct S-Boot loader, iPhone X ADT inputs and read-only
-  UFS GPT access. Its HFSX root and iOS userland are not yet demonstrated.
-  S9+ UEFI/loader, device-tree, GPU, Y661-touch and firmware changes are not
-  safe drop-ins; the full matrix and exact sources are in
-  `docs/greatlte-s9plus-compatibility.md`.
+- GreatLTE remains the iOS 16/XNU 8796.141.3 path on Exynos 8895, with a
+  direct S-Boot loader and iPhone X ADT inputs. Earlier device evidence shows
+  an HFSX USERDATA root, iOS service startup and the SpringBoard lock screen;
+  a separate photo showed touch events forwarded to HID without a responsive
+  SpringBoard action. This is not a verified usable port. S9+ UEFI/loader,
+  device-tree, GPU, Y661-touch and firmware changes are not safe drop-ins; the
+  full matrix and exact sources are in `docs/greatlte-s9plus-compatibility.md`.
 - Reviewing CI run `41514591865`'s log confirmed that a successful kernel
   build had skipped GreatLTE patches 0231, 0232 and 0234. Added a GreatLTE
   workflow gate that rejects skipped or unrecorded board patches. The gate
