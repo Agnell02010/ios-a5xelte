@@ -125,6 +125,14 @@ tools/greatlte-make-xnu-boot.sh xnu-kernel/kernel.development.greatlte \
     xnu-boot.img
 ```
 
+The helper's default command line selects `USERDATA` and includes the
+unsigned-userland bring-up flags that allowed launchd to start in the
+documented trial. In particular, `cs_enforcement_disable=1` reduces
+code-signing enforcement; use it only for this experimental unsigned port, not
+with sensitive data. The default does not set `ufsrw=1` or `rootrw=1`, so it
+does not request writes to the UFS device or HFS root. Supplying a custom
+command line replaces these defaults.
+
 Flash only BOOT from TWRP and reboot:
 
 ```sh

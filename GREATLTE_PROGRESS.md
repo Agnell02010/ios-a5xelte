@@ -1290,6 +1290,18 @@ storage (Exynos 8895 UFS) and then the iOS root image.
   default now includes both selectors, preserves an explicitly supplied
   command line, and leaves `ufsrw=1` off by default. Two integration-style
   tests exercise the actual `mkpayload.py --cmdline` argument; both pass.
+- **GreatLTE unsigned-userland launch arguments:** followed the root handoff in
+  the applied XNU source through `greatlte_ufs_rootdev` and `iofrootx`; the
+  selected GreatLTE machine config also enables the shared A5XELTE unsealed
+  root policy. Historical startup then stopped at `/sbin/launchd` with
+  `CS_KILLED` when `cs_enforcement_disable=1` was absent. The helper's default
+  now includes that flag plus the documented unsigned launch/cache arguments
+  (`unentitled_ios_sim_launch=1`, `ignition_level=1`,
+  `launchd_unsecure_cache=1`). It deliberately omits `ufsrw=1` and `rootrw=1`;
+  docs warn that code-signing enforcement is reduced and this is only for the
+  experimental unsigned port. Focused helper tests assert the generated
+  `--cmdline`, required startup flags, override preservation, and both
+  write-enabling flags remaining absent.
 - On the pinned public XNU 8796.141.3 tree with the workflow-pinned
   `darwin-xnu-build` commit, the Linux patch-only reproduction applied 164 of
   168 patch files; the four skips were unrelated upstream/context patches,

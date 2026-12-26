@@ -62,7 +62,12 @@ class GreatLTEBootCommandLineTests(unittest.TestCase):
         args = cmdline.split()
         self.assertIn("rd=ufsroot0", args)
         self.assertIn("ufsroot=USERDATA", args)
+        self.assertIn("cs_enforcement_disable=1", args)
+        self.assertIn("unentitled_ios_sim_launch=1", args)
+        self.assertIn("ignition_level=1", args)
+        self.assertIn("launchd_unsecure_cache=1", args)
         self.assertNotIn("ufsrw=1", args)
+        self.assertNotIn("rootrw=1", args)
 
     def test_custom_cmdline_override_is_preserved(self):
         custom = "debug=0xc serial=3 rd=ufsroot0 ufsroot=USERDATA custom=1"
